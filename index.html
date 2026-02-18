@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sehri & Iftar Time · Navigation Startup</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+* {transition: all 0.3s ease; box-sizing: border-box;}
+body {font-family:'Poppins',sans-serif; background:#f6f8f7; margin:0; padding:0;}
+body.dark {background:#121212; color:#e0e0e0;}
+
+header {display:flex; justify-content:space-between; align-items:center; padding:16px 24px; background:#fff; box-shadow:0 2px 8px rgba(0,0,0,0.04);}
+body.dark header {background:#1e1e1e; box-shadow:0 2px 8px rgba(0,0,0,0.5);}
+.logo-area {display:flex; align-items:center; gap:12px;}
+.logo-area img {width:72px; height:72px; object-fit:contain;}
+.logo-area h1 {font-weight:600; font-size:24px; margin:0; color:#333;}
+body.dark .logo-area h1 {color:#f0f0f0;}
+.logo-area h1 span {color:green; font-style:italic;}
+body.dark .logo-area h1 span {color:#7ec850;}
+.theme-toggle {background:#f0f0f0; border:none; border-radius:40px; padding:8px 16px; font-size:16px; font-weight:500; cursor:pointer; display:flex; align-items:center; gap:8px; color:#222; box-shadow:0 2px 6px rgba(0,0,0,0.1);}
+body.dark .theme-toggle {background:#2d2d2d; color:#fff; box-shadow:0 2px 6px rgba(0,0,0,0.5);}
+.theme-toggle i {font-size:18px;}
+.container {max-width:900px; margin:40px auto; padding:0 15px;}
+
+.time-cards {display:flex; flex-wrap:wrap; gap:15px; margin-bottom:40px;}
+.card {flex:1 1 200px; background:#fff; padding:20px; border-radius:20px; display:flex; align-items:center; gap:15px; box-shadow:0 2px 10px rgba(0,0,0,0.05);}
+body.dark .card {background:#1e1e1e; box-shadow:0 4px 12px rgba(0,0,0,0.5);}
+.card:hover {transform:translateY(-5px); box-shadow:0 15px 25px -8px rgba(0,100,0,0.25);}
+body.dark .card:hover {box-shadow:0 15px 25px -8px rgba(100,200,100,0.3);}
+.card .icon {width:50px; height:50px; border-radius:10px; display:flex; justify-content:center; align-items:center; font-size:22px;}
+.card.sehri .icon {background:#e8f5e9; color:#2e7d32;}
+body.dark .card.sehri .icon {background:#1b3b1f; color:#a5d6a7;}
+.card.iftar .icon {background:#fff3e0; color:#ef6c00;}
+body.dark .card.iftar .icon {background:#4a2c1a; color:#ffb74d;}
+.card .details {display:flex; flex-direction:column;}
+.card .details span {font-size:14px; color:#555;}
+body.dark .card .details span {color:#b0b0b0;}
+.card .details .time {font-size:28px; font-weight:700; color:inherit;}
+
+.countdown-card {background:#fff; padding:25px; border-radius:20px; text-align:center; box-shadow:0 2px 10px rgba(0,0,0,0.05);}
+body.dark .countdown-card {background:#1e1e1e; box-shadow:0 4px 12px rgba(0,0,0,0.5);}
+.countdown-card h2 {color:#ef6c00; margin-bottom:20px; font-size:18px;}
+body.dark .countdown-card h2 {color:#ffa726;}
+.countdown {display:flex; justify-content:center; gap:10px; flex-wrap:wrap;}
+.countdown .box {background:#f6f8f7; padding:15px 20px; border-radius:10px; font-weight:700; font-size:24px; min-width:70px; text-align:center;}
+body.dark .countdown .box {background:#2a2a2a; color:#eaeaea;}
+.countdown .box span {display:block; font-size:12px; font-weight:500; margin-top:5px; color:#555;}
+body.dark .countdown .box span {color:#aaa;}
+
+.district-section {background:#fff; padding:20px; margin:20px 0; border-radius:20px; box-shadow:0 2px 8px rgba(0,0,0,0.05); text-align:center;}
+body.dark .district-section {background:#1e1e1e; box-shadow:0 2px 8px rgba(0,0,0,0.5);}
+.district-section label {font-weight:600; margin-bottom:10px; display:block;}
+.district-section select {padding:10px 15px; font-size:16px; border-radius:12px; border:1px solid #ccc; width:250px;}
+body.dark .district-section select {background:#2d2d2d; color:#fff; border:1px solid #555;}
+.district-note {margin-top:10px; font-weight:500; color:#d32f2f;}
+body.dark .district-note {color:#ff6f6f;}
+
+@media(max-width:600px){
+    .logo-area h1 {font-size:20px;}
+    .logo-area img {width:56px; height:56px;}
+    .card .details .time {font-size:22px;}
+    .countdown .box {font-size:20px; min-width:60px;}
+    header {padding:12px 16px;}
+}
+</style>
+</head>
+<body>
+<header>
+    <div class="logo-area">
+        <img src="logo-ns2.png" alt="Navigation Startup Logo" id="startupLogo" onerror="this.style.display='none'">
+
+    </div>
+    <div class="header-actions">
+        <button class="theme-toggle" id="themeToggle" aria-label="switch theme">
+            <i class="fas fa-sun" id="themeIcon"></i>
+            <span id="themeText">Light</span>
+        </button>
+    </div>
+</header>
+
+<div class="container">
+    <!-- District section -->
+    <div class="district-section">
+        <label for="districtSelect">Select Your District</label>
+        <select id="districtSelect">
+            <option value="bagerhat">Bagerhat</option>
+            <option value="bandarban">Bandarban</option>
+            <option value="barguna">Barguna</option>
+            <option value="barisal">Barisal</option>
+            <option value="bhola">Bhola</option>
+            <option value="bogura">Bogura</option>
+            <option value="brahmanbaria">Brahmanbaria</option>
+            <option value="chandpur">Chandpur</option>
+            <option value="chattogram">Chattogram</option>
+            <option value="chuadanga">Chuadanga</option>
+            <option value="comilla">Comilla</option>
+            <option value="coxsbazar">Cox's Bazar</option>
+            <option value="dhaka" selected>Dhaka</option>
+            <option value="dinajpur">Dinajpur</option>
+            <option value="faridpur">Faridpur</option>
+            <option value="feni">Feni</option>
+            <option value="gaibandha">Gaibandha</option>
+            <option value="gazipur">Gazipur</option>
+            <option value="gopalganj">Gopalganj</option>
+            <option value="habiganj">Habiganj</option>
+            <option value="jamalpur">Jamalpur</option>
+            <option value="jessore">Jessore</option>
+            <option value="jhalokati">Jhalokati</option>
+            <option value="jhenaidah">Jhenaidah</option>
+            <option value="joypurhat">Joypurhat</option>
+            <option value="khagrachhari">Khagrachhari</option>
+            <option value="khulna">Khulna</option>
+            <option value="kishoreganj">Kishoreganj</option>
+            <option value="kurigram">Kurigram</option>
+            <option value="kushtia">Kushtia</option>
+            <option value="lakshmipur">Lakshmipur</option>
+            <option value="lalmonirhat">Lalmonirhat</option>
+            <option value="madaripur">Madaripur</option>
+            <option value="magura">Magura</option>
+            <option value="manikganj">Manikganj</option>
+            <option value="meherpur">Meherpur</option>
+            <option value="moulvibazar">Moulvibazar</option>
+            <option value="munshiganj">Munshiganj</option>
+            <option value="mymensingh">Mymensingh</option>
+            <option value="naogaon">Naogaon</option>
+            <option value="narail">Narail</option>
+            <option value="narayanganj">Narayanganj</option>
+            <option value="narsingdi">Narsingdi</option>
+            <option value="natore">Natore</option>
+            <option value="netrokona">Netrokona</option>
+            <option value="nilphamari">Nilphamari</option>
+            <option value="noakhali">Noakhali</option>
+            <option value="pabna">Pabna</option>
+            <option value="panchagarh">Panchagarh</option>
+            <option value="patuakhali">Patuakhali</option>
+            <option value="pirojpur">Pirojpur</option>
+            <option value="rajbari">Rajbari</option>
+            <option value="rajshahi">Rajshahi</option>
+            <option value="rangamati">Rangamati</option>
+            <option value="rangpur">Rangpur</option>
+            <option value="satkhira">Satkhira</option>
+            <option value="shariatpur">Shariatpur</option>
+            <option value="sherpur">Sherpur</option>
+            <option value="sirajganj">Sirajganj</option>
+            <option value="sunamganj">Sunamganj</option>
+            <option value="sylhet">Sylhet</option>
+            <option value="tangail">Tangail</option>
+            <option value="thakurgaon">Thakurgaon</option>
+        </select>
+        <div class="district-note">⚠ শুধুমাত্র <span id="districtName">Dhaka</span> জেলার জন্য প্রযোজ্য</div>
+    </div>
+
+    <!-- Time cards -->
+    <div class="time-cards">
+        <div class="card sehri">
+            <div class="icon"><i class="fa-solid fa-moon"></i></div>
+            <div class="details">
+                <span>Sehri Time</span>
+                <span class="time" id="sehri-time">--:--</span>
+            </div>
+        </div>
+        <div class="card iftar">
+            <div class="icon"><i class="fa-solid fa-sun"></i></div>
+            <div class="details">
+                <span>Iftar Time</span>
+                <span class="time" id="iftar-time">--:--</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Countdown card -->
+    <div class="countdown-card">
+        <h2 id="countdown-label">TIME REMAINING FOR SEHRI</h2>
+        <div class="countdown">
+            <div class="box" id="hours">00<span>HOURS</span></div>
+            <div class="box" id="minutes">00<span>MINUTES</span></div>
+            <div class="box" id="seconds">00<span>SECONDS</span></div>
+        </div>
+    </div>
+</div>
+
+<script>
+// District note update
+const districtSelect = document.getElementById('districtSelect');
+const districtName = document.getElementById('districtName');
+districtSelect.addEventListener('change', () => {
+    districtName.textContent = districtSelect.options[districtSelect.selectedIndex].text;
+});
+
+// Theme toggle
+const toggleBtn=document.getElementById('themeToggle');
+const themeIcon=document.getElementById('themeIcon');
+const themeText=document.getElementById('themeText');
+const body=document.body;
+const savedTheme=localStorage.getItem('theme');
+if(savedTheme==='dark'){body.classList.add('dark'); themeIcon.className='fas fa-moon'; themeText.innerText='Dark';}
+else{body.classList.remove('dark'); themeIcon.className='fas fa-sun'; themeText.innerText='Light';}
+toggleBtn.addEventListener('click',()=>{
+    if(body.classList.contains('dark')){
+        body.classList.remove('dark'); localStorage.setItem('theme','light');
+        themeIcon.className='fas fa-sun'; themeText.innerText='Light';
+    }else{
+        body.classList.add('dark'); localStorage.setItem('theme','dark');
+        themeIcon.className='fas fa-moon'; themeText.innerText='Dark';
+    }
+});
+
+// Ramadan times logic
+(function(){
+function getBDDateStr(date){const utc=date.getTime()+(date.getTimezoneOffset()*60000); const bd=new Date(utc+(6*60*60*1000)); const y=bd.getFullYear(); const m=String(bd.getMonth()+1).padStart(2,'0'); const d=String(bd.getDate()).padStart(2,'0'); return `${y}-${m}-${d}`;}
+function getBDNow(){const now=new Date(); const utc=now.getTime()+(now.getTimezoneOffset()*60000); return new Date(utc+6*3600000);}
+
+const ramadanTimes={
+"2026-02-19": {sehri:"05:12", iftar:"17:50"},
+"2026-02-20": {sehri:"05:11", iftar:"17:51"},
+"2026-02-21": {sehri:"05:10", iftar:"17:51"},
+"2026-02-22": {sehri:"05:09", iftar:"17:52"},
+"2026-02-23": {sehri:"05:08", iftar:"17:52"},
+"2026-02-24": {sehri:"05:07", iftar:"17:53"},
+"2026-02-25": {sehri:"05:06", iftar:"17:53"},
+"2026-02-26": {sehri:"05:05", iftar:"17:54"},
+"2026-02-27": {sehri:"05:04", iftar:"17:54"},
+"2026-02-28": {sehri:"05:03", iftar:"17:55"},
+"2026-03-01": {sehri:"05:02", iftar:"17:55"},
+"2026-03-02": {sehri:"05:01", iftar:"17:56"},
+"2026-03-03": {sehri:"05:00", iftar:"17:56"},
+"2026-03-04": {sehri:"04:59", iftar:"17:57"},
+"2026-03-05": {sehri:"04:58", iftar:"17:57"},
+"2026-03-06": {sehri:"04:57", iftar:"17:58"},
+"2026-03-07": {sehri:"04:56", iftar:"17:58"},
+"2026-03-08": {sehri:"04:55", iftar:"17:59"},
+"2026-03-09": {sehri:"04:54", iftar:"17:59"},
+"2026-03-10": {sehri:"04:53", iftar:"18:00"},
+"2026-03-11": {sehri:"04:52", iftar:"18:00"},
+"2026-03-12": {sehri:"04:51", iftar:"18:01"},
+"2026-03-13": {sehri:"04:50", iftar:"18:01"},
+"2026-03-14": {sehri:"04:49", iftar:"18:02"},
+"2026-03-15": {sehri:"04:48", iftar:"18:02"},
+"2026-03-16": {sehri:"04:47", iftar:"18:03"},
+"2026-03-17": {sehri:"04:46", iftar:"18:03"},
+"2026-03-18": {sehri:"04:45", iftar:"18:04"},
+"2026-03-19": {sehri:"04:44", iftar:"18:04"},
+"2026-03-20": {sehri:"04:43", iftar:"18:05"}
+};
+
+function pad(n){return n<10?'0'+n:n;}
+function setCountdown(h,m,s){document.getElementById('hours').firstChild.textContent=pad(h); document.getElementById('minutes').firstChild.textContent=pad(m); document.getElementById('seconds').firstChild.textContent=pad(s);}
+function updateTimes(){const todayStr=getBDDateStr(new Date()); const times=ramadanTimes[todayStr]; const sehriEl=document.getElementById('sehri-time'); const iftarEl=document.getElementById('iftar-time'); if(times){sehriEl.textContent=times.sehri; iftarEl.textContent=times.iftar; } else {sehriEl.textContent='--:--'; iftarEl.textContent='--:--';} const now=getBDNow(); let target=null; const [sh,sm]=times?times.sehri.split(':'):[[0,0]]; const [ih,im]=times?times.iftar.split(':'):[[0,0]]; const sehriTime=new Date(now.getFullYear(),now.getMonth(),now.getDate(),parseInt(sh),parseInt(sm),0); const iftarTime=new Date(now.getFullYear(),now.getMonth(),now.getDate(),parseInt(ih),parseInt(im),0); if(now<sehriTime){target=sehriTime; document.getElementById('countdown-label').textContent='TIME REMAINING FOR SEHRI';} else if(now<iftarTime){target=iftarTime; document.getElementById('countdown-label').textContent='TIME REMAINING FOR IFTAR';} else{setCountdown(0,0,0); document.getElementById('countdown-label').textContent='No more timings today'; return;} const diff=Math.floor((target-now)/1000); const h=Math.floor(diff/3600); const m=Math.floor((diff%3600)/60); const s=diff%60; setCountdown(h,m,s);}
+updateTimes(); setInterval(updateTimes,1000);
+})();
+</script>
+</body>
+</html>
